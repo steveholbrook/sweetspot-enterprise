@@ -37,8 +37,8 @@ export default function SettingsPage() {
             <CardTitle>Integrations</CardTitle>
           </CardHeader>
           <CardContent className="space-y-3 text-sm text-muted-foreground">
-            <p>Google Maps API through Supabase Edge Function.</p>
-            <p>Google Solar API through Supabase Edge Function.</p>
+            <p>Google Address Validation API through server-side Next.js/Cloudflare adapter.</p>
+            <p>Google Solar API through server-side Next.js/Cloudflare adapter.</p>
             <p>Weather and Amber adapters are server-side with fallback demo data.</p>
             <p>Cloudflare DNS manages app.sweetspot.com.au, www.sweetspot.com.au and admin.sweetspot.com.au.</p>
           </CardContent>

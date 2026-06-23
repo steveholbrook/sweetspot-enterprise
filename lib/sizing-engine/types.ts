@@ -1,0 +1,20 @@
+export type DemandSource = "connected" | "manual" | "demo";
+export type ConfidenceRating = "high" | "medium" | "low";
+export type ProductClass = "solarPanel" | "battery" | "inverter" | "hybridInverter" | "solarHotWater" | "heatPumpHotWater" | "EVCharger" | "smartController" | "backupGateway" | "tariffSoftware";
+export type ScenarioId = "current" | "solar-only" | "solar-battery" | "tariff-optimised";
+export type TimeScope = "daily" | "monthly" | "yearly" | "seasonal";
+export type FourLoadModel = {
+  daytimeFlexibleKwhPerDay: number;
+  eveningFixedKwhPerDay: number;
+  hotWaterHeatingCoolingKwhPerDay: number;
+  futureEvKwhPerDay: number;
+  annualKwh: number;
+  source: DemandSource;
+  confidence: ConfidenceRating;
+  assumptions: string[];
+};
+export type CatalogueProduct = { productId: string; productClass: ProductClass; supplier: string; model: string; displayName: string; status: "active" | "draft" | "retired"; compatibleWith: string[]; requires: ProductClass[]; capex: number; performanceAssumptions: Record<string, number | string>; sortOrder: number; };
+export type SelectedInventory = { productIds: string[]; solarKw: number; batteryKwh: number; };
+export type ScenarioResult = { scenarioId: ScenarioId; label: string; gridImportKwh: number; solarGenerationKwh: number; batteryDischargeKwh: number; exportKwh: number; totalCost: number; annualSavings: number; confidenceRating: ConfidenceRating; warnings: string[]; };
+export type RecommendationModel = { recommendedSolarKw: number; recommendedBatteryKwh: number; recommendedInverterKw: number; selectedScenarioId: ScenarioId; estimatedAnnualBillCurrent: number; estimatedAnnualBillProposed: number; estimatedAnnualSavings: number; simplePaybackYears: number; tenYearNetBenefit: number; irrOrRoi: number; exportEarnings: number; batteryUtilisation: number; blackoutBackupValue: number; confidenceRating: ConfidenceRating; assumptions: string[]; warnings: string[]; rankingTags: string[]; };
+export type Assessment = { assessmentId: string; propertyId: string; flowStatus: "address" | "demand" | "inventory" | "supply" | "report"; demandSource: DemandSource; addressValidation: { input: string; formattedAddress: string; latitude: number; longitude: number; confidence: ConfidenceRating; metadata: Record<string, unknown>; }; solarPotential: { maxSolarKw: number; annualSunshineHours: number; roofSegmentCount: number; source: "google-solar" | "demo" | "estimate"; }; currentTariffAssumptions: { importRate: number; feedInTariff: number; dailySupplyCharge: number; exportLimitKw: number; }; fourLoadModel: FourLoadModel; selectedInventory: SelectedInventory; scenarioResults: ScenarioResult[]; finalRecommendation: RecommendationModel; confidenceScore: ConfidenceRating; createdAt: string; updatedAt: string; };

@@ -1,0 +1,9 @@
+import type { CatalogueProduct, ProductClass } from "@/lib/sizing-engine/types";
+export const catalogueProducts: CatalogueProduct[] = [
+ { productId:"solar-6-6", productClass:"solarPanel", supplier:"Sweet Spot reference", model:"6.6 kW array", displayName:"6.6 kW solar panels", status:"active", compatibleWith:["battery-10"], requires:[], capex:7600, performanceAssumptions:{solarKw:6.6, performanceRatio:0.82}, sortOrder:10 },
+ { productId:"solar-10", productClass:"solarPanel", supplier:"Sweet Spot reference", model:"10 kW array", displayName:"10 kW solar panels", status:"active", compatibleWith:["battery-10","battery-13-5"], requires:[], capex:11200, performanceAssumptions:{solarKw:10, performanceRatio:0.82}, sortOrder:20 },
+ { productId:"solar-15", productClass:"solarPanel", supplier:"Sweet Spot reference", model:"15 kW array", displayName:"15 kW solar panels", status:"active", compatibleWith:["battery-13-5"], requires:[], capex:16500, performanceAssumptions:{solarKw:15, performanceRatio:0.8}, sortOrder:30 },
+ { productId:"battery-10", productClass:"battery", supplier:"Sweet Spot reference", model:"10 kWh battery", displayName:"10 kWh battery", status:"active", compatibleWith:["solar-6-6","solar-10"], requires:["solarPanel"], capex:9800, performanceAssumptions:{usableKwh:9, roundTripEfficiency:0.9}, sortOrder:40 },
+ { productId:"battery-13-5", productClass:"battery", supplier:"Sweet Spot reference", model:"13.5 kWh battery", displayName:"13.5 kWh battery", status:"active", compatibleWith:["solar-10","solar-15"], requires:["solarPanel"], capex:13500, performanceAssumptions:{usableKwh:12.2, roundTripEfficiency:0.9}, sortOrder:50 }
+];
+export function canSelectProduct(selected: CatalogueProduct[], product: CatalogueProduct) { return product.requires.every((required: ProductClass) => selected.some((item) => item.productClass === required)); }

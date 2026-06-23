@@ -20,7 +20,7 @@ export default function AdminPage() {
           <CardContent className="grid gap-2 text-sm text-muted-foreground">
             <p>Manage default assumptions, major-load profiles, solar performance factors, battery settings and weather assumptions.</p>
             <p>Review users, properties, scenario outputs, API connections and error logs.</p>
-            <p>Admin and Super Admin roles are enforced by middleware and Supabase RLS policies.</p>
+            <p>Admin and Super Admin roles will be enforced by Firebase Auth custom claims and Cloudflare controls.</p>
           </CardContent>
         </Card>
         <Card>
