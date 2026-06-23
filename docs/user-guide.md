@@ -21,7 +21,7 @@ If port `3000` is busy, Next.js may choose another port such as `3001` or `3002`
 
 ## 2. Demo Mode
 
-The app currently runs in demo mode unless Supabase is configured.
+The app currently runs in demo mode unless Firebase and integration credentials are configured.
 
 In demo mode:
 
@@ -406,7 +406,7 @@ In demo mode, created properties are stored in browser local storage. They can d
 - You use a private/incognito window.
 - You open the app on another device.
 
-Configure Supabase persistence for production storage.
+Configure Firebase persistence for production storage.
 
 ## 17. Recommended Workflow
 
@@ -427,9 +427,9 @@ For a consultant demo:
 
 Before using Sweet Spot with real customers:
 
-- Configure Supabase Auth and Postgres persistence.
+- Configure Firebase Auth and Firestore persistence.
 - Configure Google Maps and Google Solar API keys server-side.
-- Replace remaining demo reads with Supabase queries.
+- Replace remaining demo reads with Firestore queries.
 - Confirm tariff assumptions.
 - Confirm CO2 emissions factors.
 - Add organisation-specific proposal branding.

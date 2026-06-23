@@ -11,19 +11,30 @@ const firebaseConfig = {
   appId: process.env.NEXT_PUBLIC_FIREBASE_APP_ID,
 };
 
-function validateFirebaseConfig() {
+function getFirebaseConfig() {
   const missing = Object.entries(firebaseConfig)
     .filter(([, value]) => !value)
     .map(([key]) => key);
 
-  if (missing.length > 0) {
-    throw new Error(`Missing Firebase config: ${missing.join(", ")}`);
+  if (missing.length === 0) {
+    return firebaseConfig;
   }
+
+  if (process.env.NODE_ENV === "production") {
+    console.warn(`Firebase client config is incomplete: ${missing.join(", ")}. Using build-safe placeholders until runtime env is configured.`);
+  }
+
+  return {
+    apiKey: firebaseConfig.apiKey ?? "demo-api-key",
+    authDomain: firebaseConfig.authDomain ?? "demo.firebaseapp.com",
+    projectId: firebaseConfig.projectId ?? "sweetspot-demo",
+    storageBucket: firebaseConfig.storageBucket ?? "sweetspot-demo.appspot.com",
+    messagingSenderId: firebaseConfig.messagingSenderId ?? "000000000000",
+    appId: firebaseConfig.appId ?? "1:000000000000:web:demo"
+  };
 }
 
-validateFirebaseConfig();
-
-export const firebaseApp = getApps().length ? getApp() : initializeApp(firebaseConfig);
+export const firebaseApp = getApps().length ? getApp() : initializeApp(getFirebaseConfig());
 export const firebaseAuth = getAuth(firebaseApp);
 export const firestoreDb = getFirestore(firebaseApp);
 

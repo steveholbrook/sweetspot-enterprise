@@ -2,7 +2,7 @@
 
 ## Preferred Path
 
-Use Vercel for the Next.js app, Supabase for Auth/Postgres/RLS/Edge Functions, and Cloudflare for DNS and domain management.
+Use Cloudflare Workers via OpenNext for the Next.js app, Firebase for Auth/Firestore/Storage, and Cloudflare for DNS and domain management.
 
 ## Domains
 
@@ -22,18 +22,16 @@ After Vercel verifies the custom domains, enable Cloudflare proxy if your SSL/TL
 
 For a beginner walkthrough using GitHub, Vercel and Cloudflare, see `docs/github-cloudflare-domain.md`.
 
-## Supabase
+## Firebase
 
 Run migrations and deploy functions:
 
 ```bash
-supabase db push
-supabase functions deploy google-maps
-supabase functions deploy google-solar
+Configure Firestore indexes/rules and deploy server-side Google adapters through the Cloudflare Worker.
 ```
 
-Set project secrets in Supabase and Vercel. Never expose private keys through `NEXT_PUBLIC_*`.
+Set project secrets in Cloudflare and Firebase. Never expose private keys through `NEXT_PUBLIC_*`.
 
 ## Optional Cloudflare Runtime
 
-For Cloudflare Pages or Workers, use OpenNext for Cloudflare or another maintained Next.js adapter. Keep the same Supabase backend and move private external API calls into Supabase Edge Functions or Cloudflare Workers.
+For Cloudflare Workers, use OpenNext for Cloudflare and keep private external API calls in server route handlers or Worker bindings.

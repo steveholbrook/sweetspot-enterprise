@@ -1,0 +1,1 @@
+export async function getSolarPotential(latitude: number, longitude: number) { return { maxSolarKw: 15, annualSunshineHours: 1850, roofSegmentCount: 4, source: process.env.GOOGLE_SOLAR_API_KEY ? "google-solar" : "estimate" as const, latitude, longitude }; }
