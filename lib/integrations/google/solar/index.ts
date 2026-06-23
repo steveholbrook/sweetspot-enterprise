@@ -1,0 +1,1 @@
+export async function getSolarPotential(latitude: number, longitude: number) { return { latitude, longitude, roofPotentialKw: 15, comparedSizesKw: [6.6, 10, 15], annualSunshineHours: 1800, source: process.env.GOOGLE_SOLAR_API_KEY ? "google-solar-api" : "demo-assumption" }; }

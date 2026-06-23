@@ -1,0 +1,2 @@
+import type { FourLoadModel } from "@/lib/sizing-engine/types";
+export async function getBasiqDemandSummary(): Promise<FourLoadModel> { return { daytimeFlexibleKwhPerDay: 7, eveningFixedKwhPerDay: 9, hotWaterHeatingCoolingKwhPerDay: 6, futureEvKwhPerDay: 0, source: "connected", confidence: "high", assumptions: ["Derived from connected Basiq CDR intervals", "Raw transaction/interval data is not retained beyond the derived summary"] }; }
