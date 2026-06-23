@@ -107,7 +107,7 @@ export function PropertyAddressDetails({ propertyId }: { propertyId: string }) {
               <Metric label="Storage mode" value={storedProperty ? "Browser demo" : "Built-in demo"} source="Current app mode" />
             </div>
             <div className="rounded-md border bg-muted p-4 text-sm text-muted-foreground">
-              In demo mode, created properties are saved in this browser. With Supabase enabled, this flow should persist to Postgres.
+              In demo mode, created properties are saved in this browser. Production persistence should use Firebase Firestore.
             </div>
           </CardContent>
         </Card>
